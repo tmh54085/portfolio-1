@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>てとりす</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="canvas"></canvas>  
+
+<style>
+.sidebar {
+width: 200px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+padding: 15px;
+background: rgb(19, 56, 28);
+border-radius: 10px;
+}
+.sidebar button {
+display: flex;
+align-items: center;
+gap: 8px;
+padding: 12px 10px;
+font-size: 16px;
+border: none;
+background: rgb(75, 37, 37);
+border-radius: 8px;
+cursor: pointer;
+margin: 6px 0;
+width: 100%;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.sidebar a {
+display: block;
+}
+.sidebar a, .sidebar-link {
+display: block;
+width: 100%;
+}
+</style>
+
+
+<div class="sidebar">
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="home-outline"></ion-icon> 工事中</button></a>
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="stats-chart-outline"></ion-icon> 工事中</button></a>
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="airplane-outline"></ion-icon> 工事中</button></a>
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="chatbubble-ellipses-outline"></ion-icon> 工事中</button></a>
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="cafe-outline"></ion-icon> 工事中</button></a>
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="calendar-outline"></ion-icon> 工事中</button></a>
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="construct-outline"></ion-icon> 工事中</button></a>
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="information-circle-outline"></ion-icon> 工事中</button></a>
+<a href="https://x.com/home" style="text-decoration:none;"><button><ion-icon name="mail-outline"></ion-icon> 工事中</button></a>
+</div>
+
+ 
+  <div class="main">
+    <div class="game">
+      <canvas id="board"></canvas>
+      <div class="panel">
+        <h2>ネクスト</h2>
+        <canvas id="next" width="120" height="120"></canvas>
+        <h2>ホールド</h2>
+        <canvas id="hold" width="120" height="120"></canvas>
+        <div class="info box" id="stats">
+          <div>スコア: <span id="score">0</span></div>
+          <div>レベル: <span id="level">1</span></div>
+          <div>ライン: <span id="lines">0</span></div>
+          <div>ベストスコア: <span id="highScore">0</span></div>
+        </div>
+        <button id="startBtn" class="button">スタート</button>
+        <div class="info">
+          操作:<br>
+          A D : 左右<br>
+          W : 回転<br>
+          S : 落ちる<br>
+          X : すぐ落ちる<br>
+          C : ホールド
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  
+  <div id="titleScreen">
+    <h2>TETRIS</h2>
+    <button class="button" id="titleStart">START</button>
+  </div>
+
+  <script src="background.js"></script>
+  <script src="tetris.js"></script>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<div class="left-bottom-text">
+  ※試作品にため、すべてのURLはXになっています
+</div>
+
+<div class="right-top-text">
+  清水友弘
+  練習、試作
+</div>
+<div class="slider-container">
+
+  <button class="slide-btn left" onclick="moveSlide(-1)">&#10094; </button>
+  <button class="slide-btn right" onclick="moveSlide(1)">&#10095;</button>
+
+  <div class="slider" id="slider">
+    <!-- ▼ スライド1 ▼ -->
+    <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+
+    <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+
+    <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+
+
+     <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+
+
+    <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+
+    <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+    
+        <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+
+        <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+
+        <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+
+        <a class="slide" href="https://x.com/home">
+      <img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444180770783494154/yak0003-004.jpg?ex=692bc5a7&is=692a7427&hm=9109f3e34e77051ed11261524f22e1fb479688b8e61e56ad8fad769e2137851a&" alt="">
+      <h3>タイトル</h3>
+      <p>説明などを入れれます。</p>
+    </a>
+  </div>
+
+
+</div>
+<div class="extend-area">
+</div>
+<div class="note-section">
+  <h2>最新情報</h2>
+
+  <ul class="note-list">
+    <li><p class="note-text">ここに表示したい情報</p></li>
+     <li><p class="note-text">ここに表示したい情報</p></li>
+     <li><p class="note-text">ここに表示したい情報</p></li>
+  </ul>
+</div>
+
+  <h2 style="color:white;">ここにプロフィールを書く</h2>
+  <p style="color:white;">説明文とかリンクとか</p>
+
+<div class="section">
+  <div class="gallery">
+
+    <div class="card">
+      <img src="https://media.discordapp.net/attachments/1228335688437600389/1443481383384256512/yak0056-022.jpg?ex=69293a4c&is=6927e8cc&hm=1c776ad388b61fc0704c9daf4a4b68b73108cb79b000a10d193885c37c87ac81&=&format=webp&width=928&height=619" alt="">
+      <h3>タイトル1</h3>
+      <p>ここに説明文が入ります。</p>
+         <div class="card-box">
+
+         </div>
+    </div>
+
+    <div class="card">
+      <img src="https://media.discordapp.net/attachments/1228335688437600389/1443481383384256512/yak0056-022.jpg?ex=69293a4c&is=6927e8cc&hm=1c776ad388b61fc0704c9daf4a4b68b73108cb79b000a10d193885c37c87ac81&=&format=webp&width=928&height=619" alt="">
+      <h3>タイトル2</h3>
+      <p>ここに説明文が入ります。</p>
+         <div class="card-box">
+
+         </div>
+    </div>
+
+    <div class="card">
+      <img src="https://media.discordapp.net/attachments/1228335688437600389/1443481383384256512/yak0056-022.jpg?ex=69293a4c&is=6927e8cc&hm=1c776ad388b61fc0704c9daf4a4b68b73108cb79b000a10d193885c37c87ac81&=&format=webp&width=928&height=619" alt="">
+      <h3>タイトル3</h3>
+      <p>ここに説明文が入ります。</p>
+         <div class="card-box">
+
+         </div>
+    </div>
+
+  </div>
+</div>
+
+<div style="text-align:center ; position: relative;  top: -500px;  left: 120px;">
+  <iframe 
+  width="840" 
+  height="472" 
+
+  src="https://www.youtube-nocookie.com/embed/JAC2KCbbvmc?si=Kqr5DW53K5BMTJtD&amp;start=236" 
+  title="YouTube video player" 
+  frameborder="2" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+  referrerpolicy="strict-origin-when-cross-origin" 
+  allowfullscreen></iframe>
+</div>
+
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#">公式メディア</a>
+    <a href="#">ライセンスアグリーメント</a>
+    <a href="#">利用規約</a>
+    <a href="#">プライバシーポリシー</a>
+  </div>
+
+  <div class="footer-socials">
+    <a href="#"><img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444907220952285304/5881e1e7b6fb5e17.png?ex=692e6a36&is=692d18b6&hm=fe3677c970b8e1422045764cf5ee6b359f747a91adbc69f61e320061f15eb462&" alt="Discord"></a>
+    <a href="#"><img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444907220952285304/5881e1e7b6fb5e17.png?ex=692e6a36&is=692d18b6&hm=fe3677c970b8e1422045764cf5ee6b359f747a91adbc69f61e320061f15eb462&" alt="YouTube"></a>
+    <a href="#"><img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444907220952285304/5881e1e7b6fb5e17.png?ex=692e6a36&is=692d18b6&hm=fe3677c970b8e1422045764cf5ee6b359f747a91adbc69f61e320061f15eb462&" alt="X"></a>
+    <a href="#"><img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444907220952285304/5881e1e7b6fb5e17.png?ex=692e6a36&is=692d18b6&hm=fe3677c970b8e1422045764cf5ee6b359f747a91adbc69f61e320061f15eb462&" alt="Instagram"></a>
+    <a href="#"><img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444907220952285304/5881e1e7b6fb5e17.png?ex=692e6a36&is=692d18b6&hm=fe3677c970b8e1422045764cf5ee6b359f747a91adbc69f61e320061f15eb462&" alt="TikTok"></a>
+    <a href="#"><img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444907220952285304/5881e1e7b6fb5e17.png?ex=692e6a36&is=692d18b6&hm=fe3677c970b8e1422045764cf5ee6b359f747a91adbc69f61e320061f15eb462&" alt="Facebook"></a>
+    <a href="#"><img src="https://cdn.discordapp.com/attachments/1228335688437600389/1444907220952285304/5881e1e7b6fb5e17.png?ex=692e6a36&is=692d18b6&hm=fe3677c970b8e1422045764cf5ee6b359f747a91adbc69f61e320061f15eb462&" alt="Telegram"></a>
+  </div>
+
+  <div class="footer-service">
+    <span>サービス </span>
+  </div>
+
+
+
+<script>
+let currentIndex = 0;
+
+function moveSlide(direction) {
+  const slider = document.getElementById("slider");
+  const slideWidth = slider.children[0].offsetWidth + 5; // スライド幅＋余白
+  const maxIndex = slider.children.length - 1;
+
+  currentIndex += direction;
+
+  if (currentIndex < 0) currentIndex = 0;
+  if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+  slider.style.transform = `translateX(${-currentIndex * slideWidth}px)`;
+}
+</script>
+
+
+</body>
+</html>
